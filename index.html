@@ -313,7 +313,7 @@
 
     <div class="wrap">
       <header>
-        <h1>中部フレンドパーク！グランドダーツチャレンジ！</h1>
+        <h1>中部フレンドパーク！<br />グランドダーツチャレンジ！</h1>
         <p class="subtitle">GRAND DARTS CHALLENGE</p>
       </header>
 
@@ -604,10 +604,10 @@
             html += '<path d="M ' + ip1[0].toFixed(1) + " " + ip1[1].toFixed(1) + " A " + (R * 0.9) + " " + (R * 0.9) + " 0 0 1 " + ip2[0].toFixed(1) + " " + ip2[1].toFixed(1) + '" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="7" stroke-linecap="round"/>';
           });
           segs.forEach(function (s) {
-            // labels run vertically along the radius, reading from the rim
-            // toward the centre, so longer prize names fit narrow segments.
-            // A "/" in the name starts a new column (line break); columns
-            // stack right-to-left like Japanese vertical text.
+            // labels are vertical writing (tategaki): every character stays
+            // upright with its top toward the rim, and the characters stack
+            // one by one from the rim toward the centre. A "/" in the name
+            // starts a new column; columns stack right-to-left.
             var lines = (s.item.name || " ").split("/");
             var maxLen = 1;
             lines.forEach(function (ln) { if (ln.length > maxLen) maxLen = ln.length; });
@@ -617,13 +617,22 @@
             var segW = 2 * labelR * Math.sin((s.span / 2) * Math.PI / 180);
             var fsByWidth = Math.floor(segW * 0.92 / (lines.length * 1.18));
             if (fsByWidth < fs) fs = Math.max(9, fsByWidth);
-            var ly = (200 - labelR).toFixed(1);
+            // shrink the font if the column would run into the hub or the rim
+            var step = fs * 1.12;
+            var maxHalf = Math.min(labelR - 58, R - 10 - labelR);
+            var fsByRadial = Math.floor(2 * maxHalf / (maxLen * 1.12));
+            if (fsByRadial < fs) { fs = Math.max(9, fsByRadial); step = fs * 1.12; }
+            var ly = 200 - labelR;
             var colW = fs * 1.18;
             var texts = "";
             lines.forEach(function (ln, li) {
               var cx = (200 + (lines.length - 1) * colW / 2 - li * colW).toFixed(1);
-              texts += '<text transform="rotate(90 ' + cx + ' ' + ly + ')" x="' + cx + '" y="' + ly + '" text-anchor="middle" dominant-baseline="central" font-size="' + fs + '" font-weight="800" fill="#ffffff" stroke="rgba(0,0,0,0.45)" stroke-width="4" paint-order="stroke" style="font-family:inherit">' +
-                       escapeHtml(ln === "" ? " " : ln) + "</text>";
+              var chars = Array.from(ln === "" ? " " : ln);
+              var y0 = ly - (chars.length - 1) * step / 2;
+              chars.forEach(function (ch, ci) {
+                texts += '<text x="' + cx + '" y="' + (y0 + ci * step).toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-size="' + fs + '" font-weight="800" fill="#ffffff" stroke="rgba(0,0,0,0.45)" stroke-width="4" paint-order="stroke" style="font-family:inherit">' +
+                         escapeHtml(ch) + "</text>";
+              });
             });
             html += '<g transform="rotate(' + s.mid.toFixed(2) + ' 200 200)">' + texts + "</g>";
           });
@@ -868,6 +877,7 @@
           var size = wheelZone.clientWidth || 400;
           // Size the dart from the wheel size, then clamp the landing distance
           // so the WHOLE dart (tip + body + flights) stays inside the rim:
+          // the farthest corner of the stuck dart must not cross the inner
           // rim (r = 188 of the 400-unit viewBox), with a safety margin for
           // the lean / wobble. Without this the flights poked outside the
           // frame whenever the dart landed in the outer half of the wheel.
