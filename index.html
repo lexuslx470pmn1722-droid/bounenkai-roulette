@@ -64,6 +64,7 @@
       @media (prefers-reduced-motion: reduce) {
         .rays { animation: none; }
       }
+
       .wrap { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 18px 16px 40px; }
       header { text-align: center; margin: 6px 0 4px; }
       h1 {
@@ -106,8 +107,7 @@
       .settings-toggle-btn:hover, .settings-toggle-btn:focus-visible { opacity: 1; background: rgba(255,255,255,0.12); }
       .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
       .panel-head h2 { margin: 0 0 4px; }
-      .hide-settings-btn {
-        font-family: inherit; font-weight: 700; font-size: 0.8rem; white-space: nowrap;
+      .hide-settings-btn {        font-family: inherit; font-weight: 700; font-size: 0.8rem; white-space: nowrap;
         color: var(--ink); background: rgba(255,255,255,0.08);
         border: 1px solid rgba(255,255,255,0.22); border-radius: 999px;
         padding: 7px 13px; min-height: 38px; cursor: pointer; flex: none;
@@ -203,7 +203,7 @@
       .tool-btn[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
 
       .item-row {
-        display: grid; grid-template-columns: 16px minmax(0,1fr) auto auto; gap: 9px; align-items: center;
+        display: grid; grid-template-columns: 16px minmax(0,1fr) auto auto auto; gap: 9px; align-items: center;
         padding: 7px 8px; border-radius: 10px; background: rgba(255,255,255,0.045);
         margin-bottom: 7px;
       }
@@ -217,8 +217,7 @@
       .layout > *, .panel, .item-row, .weight-ctl, .row-actions { min-width: 0; }
       .item-name:focus { outline: 2px solid var(--gold); outline-offset: 0; }
       .weight-ctl { display: flex; align-items: center; gap: 4px; }
-      .w-btn {
-        font-family: inherit; font-weight: 800; font-size: 1rem; line-height: 1;
+      .w-btn {        font-family: inherit; font-weight: 800; font-size: 1rem; line-height: 1;
         width: 38px; height: 40px; border-radius: 8px; cursor: pointer;
         color: var(--ink); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
       }
@@ -242,9 +241,19 @@
         color: var(--gold); background: rgba(255,197,66,0.1); border: 1.5px dashed rgba(255,197,66,0.6);
       }
       .add-btn:hover { background: rgba(255,197,66,0.18); }
+      .order-ctl { display: flex; align-items: center; gap: 5px; }
+      .order-sel {
+        font-family: inherit; font-weight: 800; font-size: 0.88rem;
+        height: 40px; border-radius: 8px; cursor: pointer;
+        color: var(--ink); background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.22);
+        padding: 0 6px;
+      }
+      .order-badge { font-size: 0.7rem; font-weight: 800; color: var(--gold); white-space: nowrap; }
+      .order-status { margin: 0 0 10px; font-size: 0.82rem; font-weight: 700; color: var(--gold); line-height: 1.5; }
       @media (max-width: 560px) {
         .item-row { display: flex; flex-wrap: wrap; row-gap: 8px; }
         .item-row .item-name { flex: 1 1 140px; width: auto; }
+        .item-row .order-ctl { order: 2; }
         .item-row .weight-ctl { order: 3; }
         .item-row .row-actions { order: 4; margin-left: auto; }
       }
@@ -302,14 +311,13 @@
 
     <div class="wrap">
       <header>
-        <h1>中部フレンドパーク！<br>グランドダーツチャレンジ！</h1>
+        <h1>中部フレンドパーク！グランドダーツチャレンジ！</h1>
         <p class="subtitle">GRAND DARTS CHALLENGE</p>
       </header>
 
       <div class="settings-bar">
         <button class="settings-toggle-btn" id="fullscreenBtn" type="button" aria-pressed="false" aria-label="全画面で表示">
-          <svg id="fsIconExpand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
-          <svg id="fsIconShrink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+          <svg id="fsIconExpand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>          <svg id="fsIconShrink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
         </button>
         <button class="settings-toggle-btn" id="settingsToggleBtn" type="button" aria-expanded="true" aria-controls="settingsPanel" aria-label="設定を隠す"><span aria-hidden="true">⚙️</span></button>
       </div>
@@ -346,7 +354,7 @@
               <h2>景品リスト</h2>
               <button class="hide-settings-btn" id="hideSettingsBtn" type="button">閉じる</button>
             </div>
-            <p class="note">名前は景品名に書き換えられます。「大きさ」の数字を大きくすると、その項目が広く・当たりやすくなります。終わったら「閉じる」で隠せます。再び変えたいときは右上の ⚙️ で戻せます。</p>
+            <p class="note">名前は景品名に書き換えられます。「大きさ」の数字を大きくすると、その項目が広く・当たりやすくなります。終わったら「閉じる」で隠せます。再び変えたいときは右上の ⚙️ で戻せます。「順番モード」をONにすると、各項目に当たる順番（1番目・2番目…）を指定でき、その順番どおりに当たります。順番を指定しなかった項目は、指定分が終わったあと通常の抽選になります。</p>
             <div class="toolbar">
               <button class="tool-btn" id="soundBtn" type="button" aria-pressed="true">
                 <svg id="soundIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
@@ -354,7 +362,10 @@
                 <span id="soundLabel">音あり</span>
               </button>
               <button class="tool-btn" id="equalBtn" type="button">大きさを均等に戻す</button>
+              <button class="tool-btn" id="orderModeBtn" type="button" aria-pressed="false">順番モード：OFF</button>
+              <button class="tool-btn" id="orderClearBtn" type="button">順番をクリア</button>
             </div>
+            <p class="order-status" id="orderStatus" hidden></p>
             <div id="itemList"></div>
             <button class="add-btn" id="addBtn" type="button">＋ 項目を追加</button>
           </section>
@@ -390,9 +401,10 @@
         var CX = 200, CY = 200, R = 186;
 
         var items = "ABCDEFGHIJ".split("").map(function (ch, i) {
-          return { name: ch, weight: 3, active: true, color: PALETTE[i % PALETTE.length] };
+          return { name: ch, weight: 3, active: true, order: null, won: false, color: PALETTE[i % PALETTE.length] };
         });
         var history = [];
+        var orderMode = false;
         var rotation = 0;       // cumulative degrees, clockwise
         var spinning = false;
         var soundOn = true;
@@ -545,6 +557,17 @@
           return [CX + r * Math.cos(a), CY + r * Math.sin(a)];
         }
         function activeItems() { return items.filter(function (it) { return it.active; }); }
+        function orderedItems() {
+          return items.filter(function (it) { return it.order != null; })
+                      .sort(function (a, b) { return a.order - b.order; });
+        }
+        function nextOrdered() {
+          var list = orderedItems();
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].active && !list[i].won) return list[i];
+          }
+          return null;
+        }
         function segments() {
           var act = activeItems();
           var total = act.reduce(function (s, it) { return s + it.weight; }, 0);
@@ -620,6 +643,20 @@
         function totalWeight() { return items.reduce(function (s, it) { return s + (it.active ? it.weight : 0); }, 0); }
         function renderSettings() {
           var total = totalWeight();
+          var omBtn = document.getElementById("orderModeBtn");
+          omBtn.setAttribute("aria-pressed", orderMode ? "true" : "false");
+          omBtn.textContent = "順番モード：" + (orderMode ? "ON" : "OFF");
+          document.getElementById("orderClearBtn").disabled = spinning;
+          var st = document.getElementById("orderStatus");
+          if (orderMode) {
+            st.hidden = false;
+            var olist = orderedItems();
+            var nx = nextOrdered();
+            var doneN = olist.filter(function (it) { return it.won; }).length;
+            st.textContent = nx
+              ? "順番モード中（" + doneN + " / " + olist.length + " 済み）— 次に当たるのは「" + nx.name + "」です。この表示は設定の中だけに出ます。"
+              : "順番モード中 — 指定した順番はすべて終わりました。次からは通常の抽選です。";
+          } else { st.hidden = true; }
           itemList.innerHTML = "";
           items.forEach(function (it, idx) {
             var row = document.createElement("div");
@@ -655,6 +692,39 @@
             plus.addEventListener("click", function () { it.weight = Math.min(30, it.weight + 1); refresh(); });
             wctl.appendChild(minus); wctl.appendChild(val); wctl.appendChild(plus);
 
+            var octl = null;
+            if (orderMode) {
+              octl = document.createElement("div");
+              octl.className = "order-ctl";
+              var sel = document.createElement("select");
+              sel.className = "order-sel";
+              sel.setAttribute("aria-label", "当たる順番");
+              sel.disabled = spinning;
+              var opt0 = document.createElement("option");
+              opt0.value = ""; opt0.textContent = "順番なし";
+              sel.appendChild(opt0);
+              for (var nOrd = 1; nOrd <= items.length; nOrd++) {
+                var op = document.createElement("option");
+                op.value = String(nOrd); op.textContent = nOrd + "番目";
+                sel.appendChild(op);
+              }
+              sel.value = it.order != null ? String(it.order) : "";
+              sel.addEventListener("change", function () {
+                var v = sel.value === "" ? null : parseInt(sel.value, 10);
+                if (v != null) {
+                  items.forEach(function (o) { if (o !== it && o.order === v) o.order = null; });
+                }
+                it.order = v; it.won = false;
+                refresh();
+              });
+              octl.appendChild(sel);
+              if (it.won) {
+                var bd = document.createElement("span");
+                bd.className = "order-badge"; bd.textContent = "当選済";
+                octl.appendChild(bd);
+              }
+            }
+
             var actions = document.createElement("div");
             actions.className = "row-actions";
             var toggle = document.createElement("button");
@@ -678,11 +748,14 @@
               actions.appendChild(del);
             }
 
-            row.appendChild(dot); row.appendChild(name); row.appendChild(wctl); row.appendChild(actions);
+            row.appendChild(dot); row.appendChild(name); row.appendChild(wctl);
+            if (octl) row.appendChild(octl);
+            row.appendChild(actions);
             itemList.appendChild(row);
           });
           document.getElementById("addBtn").disabled = spinning;
           document.getElementById("equalBtn").disabled = spinning;
+          document.getElementById("orderModeBtn").disabled = spinning;
         }
         function refresh() { buildWheel(); renderSettings(); }
 
@@ -692,11 +765,20 @@
           var label = null;
           for (var c = 65; c <= 90; c++) { var ch = String.fromCharCode(c); if (!used[ch]) { label = ch; break; } }
           if (!label) label = "景品" + (items.length + 1);
-          items.push({ name: label, weight: 3, active: true, color: PALETTE[items.length % PALETTE.length] });
+          items.push({ name: label, weight: 3, active: true, order: null, won: false, color: PALETTE[items.length % PALETTE.length] });
           refresh();
         });
         document.getElementById("equalBtn").addEventListener("click", function () {
           items.forEach(function (it) { it.weight = 3; });
+          refresh();
+        });
+
+        document.getElementById("orderModeBtn").addEventListener("click", function () {
+          orderMode = !orderMode;
+          renderSettings();
+        });
+        document.getElementById("orderClearBtn").addEventListener("click", function () {
+          items.forEach(function (it) { it.order = null; it.won = false; });
           refresh();
         });
 
@@ -852,7 +934,15 @@
           renderSettings();
           playWhoosh();
 
-          var winIdx = pickWinner(segs);
+          var winIdx;
+          var designated = orderMode ? nextOrdered() : null;
+          if (designated) {
+            winIdx = -1;
+            for (var di = 0; di < segs.length; di++) { if (segs[di].item === designated) { winIdx = di; break; } }
+            if (winIdx < 0) winIdx = pickWinner(segs);
+          } else {
+            winIdx = pickWinner(segs);
+          }
           var winSeg = segs[winIdx];
           // aim inside the middle 56% of the winning segment so the dart never lands on a border
           var margin = winSeg.span * 0.22;
@@ -950,6 +1040,7 @@
           rotation = ((rotation % 360) + 360) % 360 + 360 * Math.floor(rotation / 360);
           applyRotation();
           lastWinner = winSeg.item;
+          if (orderMode && winSeg.item.order != null) winSeg.item.won = true;
           history.unshift(winSeg.item.name);
           renderHistory();
           spinBtn.disabled = false;
