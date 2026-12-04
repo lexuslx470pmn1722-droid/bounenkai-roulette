@@ -42,7 +42,7 @@
           rgba(255,197,66,0.05) 20deg 30deg, transparent 30deg 40deg,
           rgba(255,197,66,0.05) 40deg 50deg, transparent 50deg 60deg,
           rgba(255,197,66,0.05) 60deg 70deg, transparent 70deg 80deg,
-          rgba(255,197,66,0.05) 80deg 90deg, transparent 90deg 100deg,
+          rgba(255,197,66,0.05) 80deg 90deg, transparent 80deg 100deg,
           rgba(255,197,66,0.05) 100deg 110deg, transparent 110deg 120deg,
           rgba(255,197,66,0.05) 120deg 130deg, transparent 130deg 140deg,
           rgba(255,197,66,0.05) 140deg 150deg, transparent 150deg 160deg,
@@ -630,7 +630,12 @@
               var chars = Array.from(ln === "" ? " " : ln);
               var y0 = ly - (chars.length - 1) * step / 2;
               chars.forEach(function (ch, ci) {
-                texts += '<text x="' + cx + '" y="' + (y0 + ci * step).toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-size="' + fs + '" font-weight="800" fill="#ffffff" stroke="rgba(0,0,0,0.45)" stroke-width="4" paint-order="stroke" style="font-family:inherit">' +
+                var cy = (y0 + ci * step).toFixed(1);
+                // in vertical writing, bar-shaped characters (ー, ―, －, ～)
+                // turn 90 degrees so the bar runs along the column,
+                // not across it
+                var rot = "ー―－～〜".indexOf(ch) >= 0 ? ' transform="rotate(90 ' + cx + " " + cy + ')"' : "";
+                texts += '<text x="' + cx + '" y="' + cy + '"' + rot + ' text-anchor="middle" dominant-baseline="central" font-size="' + fs + '" font-weight="800" fill="#ffffff" stroke="rgba(0,0,0,0.45)" stroke-width="4" paint-order="stroke" style="font-family:inherit">' +
                          escapeHtml(ch) + "</text>";
               });
             });
@@ -866,7 +871,6 @@
         /* ---------------- spin ---------------- */
         // wheel-local angle currently sitting under the dart's landing spot
         function pointerAngle() { return ((dartAngle - rotation) % 360 + 360) % 360; }
-
         // Choose a fresh landing spot for this throw — a random direction around
         // the wheel and a random distance from the centre — and park the dart
         // just outside it, ready to fly in along that direction.
